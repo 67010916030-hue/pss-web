@@ -713,5 +713,192 @@ document.querySelectorAll(".pwg figure").forEach(function(f){f.querySelector("bu
 d.onclick=function(e){if(e.target===d||e.target.closest("button"))d.close()};
 addEventListener("hashchange",function(){d.close()})})();
 </script>
+<!-- ===== แถบขอความยินยอมคุกกี้ (PDPA) ===== -->
+<style>
+  #pss-cookie-banner {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #ffffff;
+    color: #1f2937;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.12);
+    z-index: 99999;
+    padding: 18px 24px;
+    font-family: Prompt, sans-serif;
+    display: none;
+  }
+  .pss-ck-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .pss-ck-left {
+    flex: 1 1 360px;
+  }
+  .pss-ck-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 6px;
+  }
+  .pss-ck-text {
+    font-size: 0.9rem;
+    color: #4b5563;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .pss-ck-actions {
+    flex: 0 0 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pss-ck-row {
+    display: flex;
+    gap: 8px;
+  }
+  .pss-ck-btn {
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+    line-height: 1.25;
+  }
+  .pss-ck-btn:hover { opacity: 0.9; }
+  .pss-ck-dark {
+    flex: 1;
+    background: #232a31;
+    color: #ffffff;
+  }
+  .pss-ck-light {
+    width: 100%;
+    background: #eef2f5;
+    color: #1f2937;
+  }
+
+  /* หน้าต่างตั้งค่าเมื่อกด แก้ไขความยินยอม */
+  #pss-cookie-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 100000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    font-family: Prompt, sans-serif;
+  }
+  .pss-ck-box {
+    background: #ffffff;
+    color: #1f2937;
+    border-radius: 14px;
+    max-width: 440px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+  .pss-ck-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e7eb;
+    gap: 12px;
+  }
+  .pss-ck-opt p { margin: 2px 0 0; font-size: 0.82rem; color: #6b7280; }
+  @media (max-width: 640px) {
+    #pss-cookie-banner { padding: 14px 16px; }
+    .pss-ck-actions { flex: 1 1 100%; }
+  }
+</style>
+
+<div id="pss-cookie-banner" role="dialog" aria-label="การตั้งค่าคุกกี้">
+  <div class="pss-ck-inner">
+    <div class="pss-ck-left">
+      <div class="pss-ck-head">
+        <span>🍪</span>
+        <span>เว็บไซต์นี้ใช้คุกกี้!</span>
+      </div>
+      <p class="pss-ck-text">
+        เว็บไซต์พูนทรัพย์สินใช้คุกกี้เพื่อให้แน่ใจว่ามีการทำงานที่เหมาะสม และช่วยปรับปรุงประสบการณ์การใช้งาน คุกกี้ที่ไม่จำเป็นจะถูกตั้งค่าเมื่อได้รับการอนุญาตเท่านั้น
+      </p>
+    </div>
+    <div class="pss-ck-actions">
+      <div class="pss-ck-row">
+        <button type="button" class="pss-ck-btn pss-ck-dark" id="pss-ck-all">ยอมรับทั้งหมด</button>
+        <button type="button" class="pss-ck-btn pss-ck-dark" id="pss-ck-nec">ยอมรับเฉพาะที่จำเป็น</button>
+      </div>
+      <button type="button" class="pss-ck-btn pss-ck-light" id="pss-ck-edit">แก้ไขความยินยอม</button>
+    </div>
+  </div>
+</div>
+
+<div id="pss-cookie-modal">
+  <div class="pss-ck-box">
+    <h3 style="margin: 0 0 8px; font-size: 1.1rem;">ตั้งค่าความเป็นส่วนตัวคุกกี้</h3>
+    <div class="pss-ck-opt">
+      <div>
+        <strong>คุกกี้ที่จำเป็น</strong>
+        <p>ช่วยให้เว็บไซต์ทำงานได้ปกติ ปิดไม่ได้</p>
+      </div>
+      <input type="checkbox" checked disabled>
+    </div>
+    <div class="pss-ck-opt" style="border-bottom: 0;">
+      <div>
+        <strong>คุกกี้วิเคราะห์และสถิติ</strong>
+        <p>ช่วยนับจำนวนผู้เข้าชมและพัฒนาเว็บไซต์</p>
+      </div>
+      <input type="checkbox" id="pss-ck-analytics" checked>
+    </div>
+    <div class="pss-ck-row" style="margin-top: 16px;">
+      <button type="button" class="pss-ck-btn pss-ck-light" id="pss-ck-close">ยกเลิก</button>
+      <button type="button" class="pss-ck-btn pss-ck-dark" id="pss-ck-save">บันทึกการตั้งค่า</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var KEY = "pss-cookie-consent";
+    var banner = document.getElementById("pss-cookie-banner");
+    var modal = document.getElementById("pss-cookie-modal");
+    var chkAnalytics = document.getElementById("pss-ck-analytics");
+
+    function saveConsent(val) {
+      try { localStorage.setItem(KEY, val); } catch (e) {}
+      banner.style.display = "none";
+      modal.style.display = "none";
+      if (val === "all") {
+        // ใส่โค้ดเก็บสถิติ เช่น Google Analytics ตรงนี้ได้เมื่อพร้อมใช้งาน
+      }
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (!saved) banner.style.display = "block";
+
+    document.getElementById("pss-ck-all").onclick = function () { saveConsent("all"); };
+    document.getElementById("pss-ck-nec").onclick = function () { saveConsent("necessary"); };
+    document.getElementById("pss-ck-edit").onclick = function () { modal.style.display = "flex"; };
+    document.getElementById("pss-ck-close").onclick = function () { modal.style.display = "none"; };
+    document.getElementById("pss-ck-save").onclick = function () {
+      saveConsent(chkAnalytics.checked ? "all" : "necessary");
+    };
+  })();
+</script>
+<!-- ===== จบส่วนแถบคุกกี้ ===== -->
+
 </body>
 </html>
