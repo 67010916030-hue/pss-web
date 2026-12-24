@@ -872,22 +872,38 @@ addEventListener("hashchange",function(){d.close()})})();
 <script>
   (function () {
     var KEY = "pss-cookie-consent";
+    var GA_ID = "G-TFLT816QL8";
     var banner = document.getElementById("pss-cookie-banner");
     var modal = document.getElementById("pss-cookie-modal");
     var chkAnalytics = document.getElementById("pss-ck-analytics");
+
+    function loadGA() {
+      if (window.__pssGaLoaded) return;
+      window.__pssGaLoaded = true;
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", GA_ID);
+    }
 
     function saveConsent(val) {
       try { localStorage.setItem(KEY, val); } catch (e) {}
       banner.style.display = "none";
       modal.style.display = "none";
-      if (val === "all") {
-        // ใส่โค้ดเก็บสถิติ เช่น Google Analytics ตรงนี้ได้เมื่อพร้อมใช้งาน
-      }
+      if (val === "all") loadGA();
     }
 
     var saved = null;
     try { saved = localStorage.getItem(KEY); } catch (e) {}
-    if (!saved) banner.style.display = "block";
+    if (!saved) {
+      banner.style.display = "block";
+    } else if (saved === "all") {
+      loadGA();
+    }
 
     document.getElementById("pss-ck-all").onclick = function () { saveConsent("all"); };
     document.getElementById("pss-ck-nec").onclick = function () { saveConsent("necessary"); };
@@ -898,6 +914,7 @@ addEventListener("hashchange",function(){d.close()})})();
     };
   })();
 </script>
+
 <!-- ===== จบส่วนแถบคุกกี้ ===== -->
 
 </body>
