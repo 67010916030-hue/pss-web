@@ -350,195 +350,341 @@ body.easy .dc{display:none}.cm a.only-m{display:none}
 <!-- ส่วนแสดงบทความ Dek-D (สาระความรู้) -->
 <style>
   .pss-dekd-wrap {
-  max-width: 820px;
-  margin: 0 auto;
-  padding: 16px 0;
-  font-family: inherit;
-}
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px 0;
+    font-family: inherit;
+  }
 
-.pss-dekd-title {
-  color: #ffffff;
-  font-size: 20px;
-  font-weight: 700;
-  text-align: center;
-  margin: 0 0 16px;
-}
+  .pss-dekd-title {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 16px;
+  }
 
-.pss-dekd-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
+  /* ===== ส่วนสไลด์การ์ด Dek-D ===== */
+  .pss-dekd-slider-wrap {
+    position: relative;
+    width: 100%;
+    margin: 0 auto 28px;
+    padding: 0 4px;
+    box-sizing: border-box;
+  }
 
-.pss-dekd-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 8px;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 0;
-  text-decoration: none;
-  color: inherit;
-  box-shadow: none;
-  transition: background-color 0.2s ease;
-}
+  .pss-dekd-track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 8px 4px 12px;
+    scrollbar-width: none;
+  }
 
-.pss-dekd-card:last-child {
-  border-bottom: none;
-}
+  .pss-dekd-track::-webkit-scrollbar {
+    display: none;
+  }
 
-.pss-dekd-card:hover {
-  background-color: rgba(255, 255, 255, 0.04);
-}
-
-.pss-dekd-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.pss-dekd-meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: #9ca3af;
-  margin-bottom: 5px;
-}
-
-.pss-dekd-d-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 17px;
-  height: 17px;
-  border-radius: 4px;
-  background: #f97316;
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 800;
-  line-height: 1;
-  flex-shrink: 0;
-}
-
-.pss-dekd-brand {
-  color: #fb923c;
-  font-weight: 600;
-}
-
-.pss-dekd-heading {
-  font-size: 17px;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.4;
-  margin-bottom: 4px;
-}
-
-.pss-dekd-desc {
-  font-size: 13px;
-  color: #9ca3af;
-  line-height: 1.45;
-}
-
-.pss-dekd-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  background: #f97316;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 9px 16px;
-  border-radius: 8px;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: background-color 0.2s ease, transform 0.15s ease;
-}
-
-.pss-dekd-card:hover .pss-dekd-arrow {
-  background: #ea580c;
-  transform: translateX(2px);
-}
-
-/* รองรับหน้าจอมือถือ */
-@media (max-width: 600px) {
-  .pss-dekd-card {
+  .pss-dekd-slide {
+    flex: 0 0 250px;
+    scroll-snap-align: start;
+    background: #1e2329;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .pss-dekd-slide:hover {
+    transform: translateY(-3px);
+    border-color: rgba(249, 115, 22, 0.5);
+  }
+
+  .pss-dekd-slide-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 155px;
+    background: #2b313a;
+    overflow: hidden;
+  }
+
+  .pss-dekd-slide-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .pss-dekd-slide-badge {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    background: #f97316;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    line-height: 1.2;
+  }
+
+  .pss-dekd-slide-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .pss-dekd-slide-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .pss-dekd-slide-desc {
+    font-size: 13px;
+    color: #9ca3af;
+    line-height: 1.45;
+    margin-bottom: 14px;
+    flex: 1;
+  }
+
+  .pss-dekd-slide-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    background: #f97316;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease;
+  }
+
+  .pss-dekd-slide:hover .pss-dekd-slide-btn {
+    background: #ea580c;
+  }
+
+  .pss-dekd-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(30, 35, 41, 0.9);
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    transition: background-color 0.2s ease;
+  }
+
+  .pss-dekd-nav:hover {
+    background: #f97316;
+  }
+
+  .pss-dekd-nav.prev {
+    left: -10px;
+  }
+
+  .pss-dekd-nav.next {
+    right: -10px;
+  }
+
+  /* ===== ส่วนลิสต์บทความด้านล่าง ===== */
+  .pss-dekd-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pss-dekd-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 8px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .pss-dekd-card:last-child {
+    border-bottom: none;
+  }
+
+  .pss-dekd-card:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+
+  .pss-dekd-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pss-dekd-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #9ca3af;
+    margin-bottom: 5px;
+  }
+
+  .pss-dekd-d-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 4px;
+    background: #f97316;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .pss-dekd-brand {
+    color: #fb923c;
+    font-weight: 600;
+  }
+
+  .pss-dekd-heading {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+
+  .pss-dekd-desc {
+    font-size: 13px;
+    color: #9ca3af;
+    line-height: 1.45;
   }
 
   .pss-dekd-arrow {
-    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: #f97316;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, transform 0.15s ease;
   }
-}
 
-</style>
+  .pss-dekd-card:hover .pss-dekd-arrow {
+    background: #ea580c;
+    transform: translateX(2px);
+  }
 
-<!-- สไลด์การ์ด Dek-D ด้านบน -->
-<div class="pss-dekd-slider-wrap">
-  <button class="pss-dekd-nav prev" type="button" aria-label="ก่อนหน้า" onclick="scrollDekdSlider(-1)">&#8249;</button>
+  /* รองรับหน้าจอมือถือ */
+  @media (max-width: 600px) {
+    .pss-dekd-slide {
+      flex: 0 0 230px;
+    }
 
-  <div class="pss-dekd-track" id="pssDekdTrack">
-    <!-- การ์ดที่ 1 (4182424) -->
-    <a class="pss-dekd-slide" href="https://www.dek-d.com/board/view/4182424/" target="_blank" rel="noopener noreferrer">
-      <div class="pss-dekd-slide-img-wrap">
-        <img src="/dekd-1.jpg" alt="บทความ Dek-D 4182424">
-        <span class="pss-dekd-slide-badge">Dek-D</span>
-      </div>
-      <div class="pss-dekd-slide-body">
-        <div class="pss-dekd-slide-title">ใส่หัวข้อบทความ 4182424</div>
-        <div class="pss-dekd-slide-desc">ใส่คำอธิบายสั้น ๆ ของบทความนี้</div>
-        <span class="pss-dekd-slide-btn">อ่านต่อที่ Dek-D &#8599;</span>
-      </div>
-    </a>
+    .pss-dekd-nav {
+      display: none;
+    }
 
-    <!-- การ์ดที่ 2 (4182555) -->
-    <a class="pss-dekd-slide" href="https://www.dek-d.com/board/view/4182555/" target="_blank" rel="noopener noreferrer">
-      <div class="pss-dekd-slide-img-wrap">
-        <img src="/dekd-2.jpg" alt="บทความ Dek-D 4182555">
-        <span class="pss-dekd-slide-badge">Dek-D</span>
-      </div>
-      <div class="pss-dekd-slide-body">
-        <div class="pss-dekd-slide-title">ใส่หัวข้อบทความ 4182555</div>
-        <div class="pss-dekd-slide-desc">ใส่คำอธิบายสั้น ๆ ของบทความนี้</div>
-        <span class="pss-dekd-slide-btn">อ่านต่อที่ Dek-D &#8599;</span>
-      </div>
-    </a>
+    .pss-dekd-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
 
-    <!-- การ์ดที่ 3 (4182556) -->
-    <a class="pss-dekd-slide" href="https://www.dek-d.com/board/view/4182556" target="_blank" rel="noopener noreferrer">
-      <div class="pss-dekd-slide-img-wrap">
-        <img src="/dekd-3.jpg" alt="บทความ Dek-D 4182556">
-        <span class="pss-dekd-slide-badge">Dek-D</span>
-      </div>
-      <div class="pss-dekd-slide-body">
-        <div class="pss-dekd-slide-title">ใส่หัวข้อบทความ 4182556</div>
-        <div class="pss-dekd-slide-desc">ใส่คำอธิบายสั้น ๆ ของบทความนี้</div>
-        <span class="pss-dekd-slide-btn">อ่านต่อที่ Dek-D &#8599;</span>
-      </div>
-    </a>
-  </div>
-
-  <button class="pss-dekd-nav next" type="button" aria-label="ถัดไป" onclick="scrollDekdSlider(1)">&#8250;</button>
-</div>
-<script>
-  function scrollDekdSlider(direction) {
-    const track = document.getElementById('pssDekdTrack');
-    if (track) {
-      track.scrollBy({ left: direction * 270, behavior: 'smooth' });
+    .pss-dekd-arrow {
+      align-self: flex-start;
     }
   }
-</script>
-
+</style>
 
 <div class="pss-dekd-wrap">
   <h3 class="pss-dekd-title">บทความและสาระน่ารู้เรื่องบ้านจากDek-D</h3>
-  <div class="pss-dekd-list">
 
+  <!-- สไลด์การ์ด Dek-D ด้านบน -->
+  <div class="pss-dekd-slider-wrap">
+    <button class="pss-dekd-nav prev" type="button" aria-label="ก่อนหน้า" onclick="scrollDekdSlider(-1)">&#8249;</button>
+
+    <div class="pss-dekd-track" id="pssDekdTrack">
+      <!-- การ์ดที่ 1 (4182424) -->
+      <a class="pss-dekd-slide" href="https://www.dek-d.com/board/view/4182424/" target="_blank" rel="noopener noreferrer">
+        <div class="pss-dekd-slide-img-wrap">
+          <img src="/dekd-1.jpg" alt="บทความ Dek-D 4182424">
+          <span class="pss-dekd-slide-badge">Dek-D</span>
+        </div>
+        <div class="pss-dekd-slide-body">
+          <div class="pss-dekd-slide-title">ใส่หัวข้อบทความ 4182424</div>
+          <div class="pss-dekd-slide-desc">ใส่คำอธิบายสั้น ๆ ของบทความนี้</div>
+          <span class="pss-dekd-slide-btn">อ่านต่อที่ Dek-D &#8599;</span>
+        </div>
+      </a>
+
+      <!-- การ์ดที่ 2 (4182555) -->
+      <a class="pss-dekd-slide" href="https://www.dek-d.com/board/view/4182555/" target="_blank" rel="noopener noreferrer">
+        <div class="pss-dekd-slide-img-wrap">
+          <img src="/dekd-2.jpg" alt="บทความ Dek-D 4182555">
+          <span class="pss-dekd-slide-badge">Dek-D</span>
+        </div>
+        <div class="pss-dekd-slide-body">
+          <div class="pss-dekd-slide-title">ใส่หัวข้อบทความ 4182555</div>
+          <div class="pss-dekd-slide-desc">ใส่คำอธิบายสั้น ๆ ของบทความนี้</div>
+          <span class="pss-dekd-slide-btn">อ่านต่อที่ Dek-D &#8599;</span>
+        </div>
+      </a>
+
+      <!-- การ์ดที่ 3 (4182556) -->
+      <a class="pss-dekd-slide" href="https://www.dek-d.com/board/view/4182556" target="_blank" rel="noopener noreferrer">
+        <div class="pss-dekd-slide-img-wrap">
+          <img src="/dekd-3.jpg" alt="บทความ Dek-D 4182556">
+          <span class="pss-dekd-slide-badge">Dek-D</span>
+        </div>
+        <div class="pss-dekd-slide-body">
+          <div class="pss-dekd-slide-title">ใส่หัวข้อบทความ 4182556</div>
+          <div class="pss-dekd-slide-desc">ใส่คำอธิบายสั้น ๆ ของบทความนี้</div>
+          <span class="pss-dekd-slide-btn">อ่านต่อที่ Dek-D &#8599;</span>
+        </div>
+      </a>
+    </div>
+
+    <button class="pss-dekd-nav next" type="button" aria-label="ถัดไป" onclick="scrollDekdSlider(1)">&#8250;</button>
+  </div>
+
+  <!-- ลิสต์บทความ Dek-D ด้านล่าง -->
+  <div class="pss-dekd-list">
     <!-- บทความที่ 1 -->
     <a class="pss-dekd-card" href="https://share.google/zory9NHI5xwBUrJX1" target="_blank" rel="noopener noreferrer">
       <div class="pss-dekd-body">
@@ -580,10 +726,17 @@ body.easy .dc{display:none}.cm a.only-m{display:none}
       </div>
       <div class="pss-dekd-arrow">&#8250; อ่านบน Dek-D</div>
     </a>
-
   </div>
 </div>
 
+<script>
+  function scrollDekdSlider(direction) {
+    const track = document.getElementById('pssDekdTrack');
+    if (track) {
+      track.scrollBy({ left: direction * 270, behavior: 'smooth' });
+    }
+  }
+</script>
 
 
 <div class="anote" id="anote" hidden>ผู้ช่วย AI ยังใช้งานไม่ได้ในตอนนี้ ถามทีมงานทาง LINE หรือโทร 096-712-3840 ได้เลย</div></div></section>
