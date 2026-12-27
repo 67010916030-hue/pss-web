@@ -478,6 +478,63 @@ body.easy .dc{display:none}.cm a.only-m{display:none}
 
 </style>
 
+<!-- สไลด์การ์ด Dek-D ด้านบน -->
+<div class="pss-dekd-slider-wrap">
+  <button class="pss-dekd-nav prev" type="button" aria-label="ก่อนหน้า" onclick="scrollDekdSlider(-1)">&#8249;</button>
+
+  <div class="pss-dekd-track" id="pssDekdTrack">
+    <!-- การ์ดที่ 1 (4182424) -->
+    <a class="pss-dekd-slide" href="https://www.dek-d.com/board/view/4182424/" target="_blank" rel="noopener noreferrer">
+      <div class="pss-dekd-slide-img-wrap">
+        <img src="/dekd-1.jpg" alt="บทความ Dek-D 4182424">
+        <span class="pss-dekd-slide-badge">Dek-D</span>
+      </div>
+      <div class="pss-dekd-slide-body">
+        <div class="pss-dekd-slide-title">ใส่หัวข้อบทความ 4182424</div>
+        <div class="pss-dekd-slide-desc">ใส่คำอธิบายสั้น ๆ ของบทความนี้</div>
+        <span class="pss-dekd-slide-btn">อ่านต่อที่ Dek-D &#8599;</span>
+      </div>
+    </a>
+
+    <!-- การ์ดที่ 2 (4182555) -->
+    <a class="pss-dekd-slide" href="https://www.dek-d.com/board/view/4182555/" target="_blank" rel="noopener noreferrer">
+      <div class="pss-dekd-slide-img-wrap">
+        <img src="/dekd-2.jpg" alt="บทความ Dek-D 4182555">
+        <span class="pss-dekd-slide-badge">Dek-D</span>
+      </div>
+      <div class="pss-dekd-slide-body">
+        <div class="pss-dekd-slide-title">ใส่หัวข้อบทความ 4182555</div>
+        <div class="pss-dekd-slide-desc">ใส่คำอธิบายสั้น ๆ ของบทความนี้</div>
+        <span class="pss-dekd-slide-btn">อ่านต่อที่ Dek-D &#8599;</span>
+      </div>
+    </a>
+
+    <!-- การ์ดที่ 3 (4182556) -->
+    <a class="pss-dekd-slide" href="https://www.dek-d.com/board/view/4182556" target="_blank" rel="noopener noreferrer">
+      <div class="pss-dekd-slide-img-wrap">
+        <img src="/dekd-3.jpg" alt="บทความ Dek-D 4182556">
+        <span class="pss-dekd-slide-badge">Dek-D</span>
+      </div>
+      <div class="pss-dekd-slide-body">
+        <div class="pss-dekd-slide-title">ใส่หัวข้อบทความ 4182556</div>
+        <div class="pss-dekd-slide-desc">ใส่คำอธิบายสั้น ๆ ของบทความนี้</div>
+        <span class="pss-dekd-slide-btn">อ่านต่อที่ Dek-D &#8599;</span>
+      </div>
+    </a>
+  </div>
+
+  <button class="pss-dekd-nav next" type="button" aria-label="ถัดไป" onclick="scrollDekdSlider(1)">&#8250;</button>
+</div>
+<script>
+  function scrollDekdSlider(direction) {
+    const track = document.getElementById('pssDekdTrack');
+    if (track) {
+      track.scrollBy({ left: direction * 270, behavior: 'smooth' });
+    }
+  }
+</script>
+
+
 <div class="pss-dekd-wrap">
   <h3 class="pss-dekd-title">บทความและสาระน่ารู้เรื่องบ้านจากDek-D</h3>
   <div class="pss-dekd-list">
